@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: batch-demo
+
+  # Always use ANSI colors in logs (Gradle often doesn't detect TTY)
+  output:
+    ansi:
+      enabled: always
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/batch_demo
+    username: postgres
+    password: postgres
+
+  devtools:
+    livereload:
+      enabled: true
+    restart:
+      enabled: true
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
