@@ -12,6 +12,15 @@ spring:
     username: postgres
     password: postgres
 
+  # Create Spring Batch metadata tables (BATCH_JOB_INSTANCE, etc.) in the DB.
+  # Use "always" for dev; for production prefer Flyway/Liquibase and set to "never".
+  # always – run the Batch DDL on every startup (good for local/dev).
+  # embedded (default) – only for in-memory DBs (e.g. H2), so it was not running for PostgreSQL.
+  # never – no auto-init (use when you manage the schema with Flyway/Liquibase in production).
+  batch:
+    jdbc:
+      initialize-schema: always
+
   devtools:
     livereload:
       enabled: true
@@ -20,7 +29,7 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: create-drop
     show-sql: true
     properties:
       hibernate:

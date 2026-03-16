@@ -39,3 +39,5 @@ out/
 ### Application ###
 application.yml
 application.properties
+
+.DS_Store
